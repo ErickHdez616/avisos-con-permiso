@@ -40,7 +40,7 @@ Para experimentar, inicia `python api.py` y usa los eventos de [API.md](API.md).
 - **Permiso vigente.** Las revisiones crecen de forma monótona. Una concesión atrasada no puede deshacer una baja. Volver a conceder el permiso tampoco revive avisos cancelados.
 - **Control independiente del modelo.** La cola admite tres plantillas y referencias estructuradas. Una sugerencia de IA puede ayudar a clasificar el motivo en un sistema previo. El proceso exige aprobación y no acepta texto libre, teléfonos ni direcciones como destinatarios.
 - **Concurrencia.** Una transacción de escritura serializa la selección y el recibo local. El banco de pruebas lanza hasta ocho trabajadores y verifica persistencia al reiniciar.
-- **Ventana de operación.** De 08:00 inclusive a 20:00 exclusiva en un reloj fijo UTC−06. Dos esperas máximas de 60 y 120 segundos ante fallos transitorios. La expiración siempre tiene prioridad.
+- **Ventana de operación.** De 08:00 inclusive a 20:00 exclusiva en un reloj fijo UTC−06. Ante dos fallos transitorios, el siguiente intento se habilita después de 60 y 120 segundos respectivamente, sujeto al próximo paso y a la ventana. En cada paso de proceso (`tick`) marco los vencimientos antes de elegir una orden. Si llega una baja antes de ese paso, un aviso activo puede quedar cancelado en lugar de vencido. Ambos estados impiden un recibo.
 
 ## Prueba entre turnos
 
