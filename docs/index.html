@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Explora el historial de cien órdenes de prueba, con consentimiento, autorización y reintentos.">
+<title>Avisos con permiso · Registro de laboratorio</title>
+<link rel="stylesheet" href="lab.css">
+<script defer src="run.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header><a href="https://github.com/ErickHdez616/avisos-con-permiso" rel="noreferrer">EH &nbsp; / &nbsp; Código y pruebas ↗</a>
+<span>Simulación local · Datos sintéticos</span></header>
+<main>
+<section aria-labelledby="main-title" class="lead">
+<div><p class="eyebrow">MENSAJERÍA OPERATIVA</p><h1 id="main-title">Avisos con permiso</h1>
+<p>¿Qué pasó con cada orden? Sigue el camino desde la autorización hasta el recibo de prueba. Ningún mensaje salió al exterior.</p></div>
+<div class="count"><strong id="orders">–</strong><span>órdenes<br>de prueba</span></div>
+</section>
+<div class="metrics" id="metrics" aria-label="Resultados de la ejecución"></div>
+<div class="panes">
+<section aria-labelledby="qtitle" class="batch">
+<div class="line"><h2 id="qtitle">Cola de avisos</h2>
+<select id="group" aria-label="Filtra por resultado"><option value="all">Todos los estados</option></select></div>
+<p id="filtered" role="status"></p>
+<div id="grid" aria-label="Órdenes. Selecciona una para ver sus eventos"></div>
+<div id="legend"></div>
+</section>
+<section aria-labelledby="dt" class="detail">
+<div class="line"><h2 id="dt">Historial</h2><span id="number"></span></div>
+<p id="verdict"></p>
+<ol aria-live="polite" id="events"></ol>
+<div class="next"><b>Acción recomendada</b><p id="advice"></p></div>
+</section>
+</div>
+<p class="foot">Selecciona una ficha numerada para ver su secuencia. Una aceptación representa un recibo del simulador y no acredita la entrega a una persona.</p>
+</main>
+</body></html>
