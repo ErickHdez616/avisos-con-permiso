@@ -4,25 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Explora el historial de cien órdenes de prueba, con consentimiento, autorización y reintentos.">
-<title>Avisos con permiso · Registro de laboratorio</title>
-<link rel="stylesheet" href="lab.css">
+<meta name="description" content="Registro de permisos y reintentos de 100 órdenes. El historial conserva el motivo de cada baja.">
+<title>Avisos con permiso · Cola de mensajería</title>
+<link rel="stylesheet" href="outbox.css">
 <script defer src="run.js"></script>
-<script defer src="lab.js"></script>
+<script defer src="outbox.js"></script>
 </head>
 <body>
-<header><a href="https://github.com/ErickHdez616/avisos-con-permiso" rel="noreferrer">EH &nbsp; / &nbsp; Código y pruebas ↗</a>
-<span>Simulación local · Datos sintéticos</span></header>
+<header><span><i></i>Avisos con permiso</span><nav><a href="#historial" id="fullBatch"><span id="orders">100</span> órdenes</a><a href="https://github.com/ErickHdez616/avisos-con-permiso" rel="noreferrer">Código</a></nav></header>
 <main>
-<section aria-labelledby="main-title" class="lead">
-<div><p class="eyebrow">MENSAJERÍA OPERATIVA</p><h1 id="main-title">Avisos con permiso</h1>
-<p>¿Qué pasó con cada orden? Sigue el camino desde la autorización hasta el recibo de prueba. Ningún mensaje salió al exterior.</p></div>
-<div class="count"><strong id="orders">–</strong><span>órdenes<br>de prueba</span></div>
+<section class="dispatch" aria-labelledby="main-title">
+<div class="press"><h1 id="main-title">¿Sale el<br>aviso?</h1>
+<p><strong id="paused">Diez</strong> avisos aprobados. Todos se detuvieron al retirar el permiso.</p>
+<button class="inspect" id="unseal" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 26 26"><path d="M2 11 13 3l11 8v12H2Zm0 0 11 7 11-7M2 22l8-6m5 0 9 6"/></svg><span>Ver las bajas</span></button>
+</div>
+<div class="mailwork">
+<div class="pack" aria-hidden="true" id="fan">
+<div id="letters"></div>
+<svg class="defs" width="0" height="0" aria-hidden="true" viewBox="0 0 570 372">
+<defs>
+ <pattern id="linen" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(25)"><circle r="0.65" cx="2" cy="2" fill="#fff" opacity=".64"/></pattern>
+ <linearGradient id="letterA" x1=".25" y1="0" x2=".75" y2="1"><stop stop-color="#e7ff7c"/><stop offset=".54" stop-color="#daff53"/><stop offset="1" stop-color="#afd639"/></linearGradient>
+ <linearGradient id="letterB" x1="0" y1="1" x2=".92" y2=".05"><stop stop-color="#abce30"/><stop offset=".54" stop-color="#d4ef45"/><stop offset="1" stop-color="#d8fd4c"/></linearGradient>
+ <linearGradient id="letterC" x1=".18" y1=".1" x2=".88" y2="1"><stop stop-color="#ecff9f"/><stop offset=".56" stop-color="#dfff62"/><stop offset="1" stop-color="#c5ec3f"/></linearGradient>
+ <symbol id="paper" viewBox="0 0 570 372">
+ <rect x="1.5" y="1.5" width="567" height="369" rx="7" fill="url(#letterB)" stroke="#718521" stroke-width="2"/>
+ <path d="M4 8v355l211-191z" fill="#d4f955"/>
+ <path d="m3 359 222-178h139l201 179" fill="none" stroke="#677b17" stroke-width="4"/>
+ <path d="M2 365 267 135q17-12 33-1l267 229q0 5-7 5H10q-8 0-8-3Z" fill="url(#letterA)" stroke="#edf99a" stroke-width="1.6"/>
+ <path d="M3 4h563L321 230q-27 25-54 8L4 11Z" fill="#161c00" opacity=".42" transform="translate(0 5)"/>
+ <path d="M5 4h558L313 224q-25 21-48 3L4 10Q3 6 5 4Z" fill="url(#letterC)" stroke="#fbffdb" stroke-width="1.3"/>
+ <rect x="2" y="2" width="566" height="366" rx="7" fill="url(#linen)" opacity=".5"/>
+ <g fill="none" stroke="#15236a" stroke-width="2.3" opacity=".92" transform="translate(454 91) rotate(-11)">
+ <circle r="61"/><circle r="52" stroke-width="1.5"/><circle r="49" stroke-dasharray="1 3"/>
+ <circle r="37" stroke-width="1.4"/>
+ <path d="M-35 0h70" stroke-width="9"/>
+ <path d="M-20-19q20-16 40 0m-40 38q20 16 40 0" stroke-width="3"/>
+ <g stroke-width="2.3"><path d="M-171-25q27-10 53 1t48 0t19-6M-171-13q27-10 53 1t48 0t19-6M-171-1q27-10 53 1t48 0t19-6M-171 11q27-10 53 1t48 0t19-6M-171 23q27-10 53 1t48 0t19-6"/></g>
+ </g>
+ <path d="M27 322v25m6-25v25m11-25v25m5-25v25m12-25v25m17-25v25m9-25v25m6-25v25m11-25v25m5-25v25m11-25v25" stroke="#172A6B" stroke-width="2"/>
+ <path d="M38 322v25m17-25v25m12-25v25m6-25v25m10-25v25m16-25v25m16-25v25" stroke="#172A6B" stroke-width="4"/>
+ </symbol>
+</defs></svg>
+</div>
+<div class="mailstate" id="stackcount" aria-live="polite"></div>
+</div>
 </section>
+<div id="historial" class="workbench" tabindex="-1">
 <div class="metrics" id="metrics" aria-label="Resultados de la ejecución"></div>
 <div class="panes">
 <section aria-labelledby="qtitle" class="batch">
-<div class="line"><h2 id="qtitle">Cola de avisos</h2>
+<div class="line"><h2 id="qtitle">Por folio</h2>
 <select id="group" aria-label="Filtra por resultado"><option value="all">Todos los estados</option></select></div>
 <p id="filtered" role="status"></p>
 <div id="grid" aria-label="Órdenes. Selecciona una para ver sus eventos"></div>
@@ -32,9 +64,10 @@
 <div class="line"><h2 id="dt">Historial</h2><span id="number"></span></div>
 <p id="verdict"></p>
 <ol aria-live="polite" id="events"></ol>
-<div class="next"><b>Acción recomendada</b><p id="advice"></p></div>
+<div class="next"><b>Siguiente paso</b><p id="advice"></p></div>
 </section>
 </div>
-<p class="foot">Selecciona una ficha numerada para ver su secuencia. Una aceptación representa un recibo del simulador y no acredita la entrega a una persona.</p>
+<p class="foot"><strong>Origen del lote.</strong> Generé las 100 órdenes para cubrir permisos, bajas y reintentos. Un acuse corresponde al receptor local. Esta cola no contacta a destinatarios.</p>
+</div>
 </main>
 </body></html>

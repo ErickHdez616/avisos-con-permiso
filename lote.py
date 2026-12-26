@@ -1,4 +1,4 @@
-"""End-to-end example with a local, real HTTP exchange and a simulated provider."""
+"""Record a local HTTP event batch and receipts in SQLite."""
 from datetime import datetime
 from http.client import HTTPConnection
 import json
@@ -85,6 +85,6 @@ def run(export: Path | None = None):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--export", action="store_true", help="rebuild the static sandbox record")
+    parser.add_argument("--export", action="store_true", help="rebuild the static order history")
     dest = Path(__file__).parent / "docs" / "run.js" if parser.parse_args().export else None
     print(json.dumps(run(dest), ensure_ascii=False, indent=2, sort_keys=True))

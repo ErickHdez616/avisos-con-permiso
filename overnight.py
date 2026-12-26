@@ -1,4 +1,4 @@
-"""Rerun manually on a persistent demo database. No scheduler or real delivery."""
+"""Rerun manually on a persistent local database. No scheduler or real delivery."""
 from datetime import datetime, timedelta
 import argparse
 from pathlib import Path

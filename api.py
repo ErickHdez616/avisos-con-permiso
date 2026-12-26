@@ -99,7 +99,7 @@ def application(box, port=0):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--db", type=Path, default=Path("demo.db"))
+    parser.add_argument("--db", type=Path, default=Path("avisos.db"))
     parser.add_argument("--port", type=int, default=8172)
     args = parser.parse_args()
     with application(Outbox(args.db).install(), args.port) as server:

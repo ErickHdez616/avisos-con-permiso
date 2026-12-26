@@ -11,7 +11,7 @@ import sqlite3
 from time import time
 from typing import Callable
 
-LOCAL = timezone(timedelta(hours=-6))  # A fixed demonstration clock.
+LOCAL = timezone(timedelta(hours=-6))  # Business hours in a fixed offset.
 OPEN, CLOSE = 8, 20
 TEMPLATES = {
     "pickup": "La orden {reference} está lista para recoger.",
@@ -192,7 +192,7 @@ class Outbox:
         return {"message": key, "state": state}
 
     def tick(self, outcome="ok"):
-        """Attempt one eligible item. Simulate the provider inside this transaction."""
+        """Attempt one eligible item. Record the local receipt inside this transaction."""
         if outcome not in ("ok", "temporary", "permanent"):
             raise Invalid("unknown sandbox outcome")
         with self.connection() as db:

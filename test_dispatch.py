@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from api import application
-from demo import BASE, run
+from lote import BASE, run
 from dispatch import Outbox, Invalid, Conflict, Missing
 
 GRANT = dict(id="E-G", op="consent", contact="C-1", allowed=True, revision=1)
@@ -221,7 +221,7 @@ class ApiTests(Fixture):
         self.assertEqual(self.send('not-json'),400)
         self.assertEqual(self.send("z"*4097),413)
 
-    def test_real_http_demo(self):
+    def test_real_http_batch(self):
         result = run()
         self.assertEqual(result["event_posts"],305)
         self.assertEqual(result["external_messages"],0)
